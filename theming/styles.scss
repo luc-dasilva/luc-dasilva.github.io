@@ -53,7 +53,7 @@ $code-block-bg:        $tui-bg-dim;
 $footer-bg:            $tui-bg;
 $footer-fg:            $tui-dim-text;
 
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=optional');
+// A JetBrains Mono vem de theming/fonts/ (@font-face em theming/fonts.html).
 
 /*-- scss:rules --*/
 
@@ -352,3 +352,77 @@ div.card-text.listing-description {
   border-top: 1px solid $tui-border;
   margin: 0.75rem 0;
 }
+
+// ── Modo app (celular) ──────────────────────────────────────────────────────
+// Até 767px: barra de navegação fixa embaixo (theming/app-shell.html) no lugar
+// do menu hambúrguer; os ícones de contato ficam no topo. No computador nada
+// disto aparece.
+$rd-tab-h: 48px;
+
+.rd-tabbar { display: none; }
+
+@media (max-width: 767.98px) {
+  body {
+    // espaço para a barra inferior (e para a borda de gestos do aparelho)
+    padding-bottom: calc(#{$rd-tab-h} + env(safe-area-inset-bottom, 0px));
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  nav.navbar .navbar-toggler,
+  nav.navbar .navbar-nav.navbar-nav-scroll.me-auto { display: none !important; }
+
+  nav.navbar .navbar-container { min-height: $navbar-height; }
+
+  nav.navbar .navbar-collapse {
+    display: flex !important;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+  }
+
+  nav.navbar .navbar-nav.navbar-nav-scroll.ms-auto { margin-top: 0; }
+
+  .rd-tabbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1030;
+    display: flex;
+    height: calc(#{$rd-tab-h} + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background-color: $tui-bg;
+    border-top: 2px solid $tui-blue;
+  }
+
+  .rd-tabbar a {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    color: $tui-fg;
+    -webkit-user-select: none;
+    user-select: none;
+
+    &:hover { color: $tui-fg; text-decoration: none; }
+    &:active { color: $tui-blue; }
+
+    // aba atual: mesmo destaque do link ativo da navbar
+    &.is-active { background-color: $tui-blue-dark; color: $tui-fg; }
+  }
+}
+
+@media print {
+  .rd-tabbar { display: none !important; }
+}
+
+// ── Transição entre páginas ─────────────────────────────────────────────────
+// A regra @view-transition fica embutida no HTML (theming/transition-head.html).
+// Navbar e barra inferior ficam paradas; só o conteúdo faz o fade.
+nav.navbar { view-transition-name: rd-navbar; }
+.rd-tabbar { view-transition-name: rd-tabbar; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.22s; }

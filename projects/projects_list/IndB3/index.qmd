@@ -2,7 +2,7 @@
 title: "Dashboard - IndicadoresB3"
 date: "2025-01-30"
 date-modified: "2025-04-20"
-image: "img/ind_thumb.png"
+image: "img/ind_thumb.jpg"
 description: "Dashboard que transforma dados financeiros públicos em insights através de uma interface interativa."
 monofontoptions: 
   - Scale=0.55

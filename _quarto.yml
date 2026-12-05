@@ -1,6 +1,13 @@
 project:
   type: website
   output-dir: docs
+  resources:
+    # app (PWA): manifesto, service worker e imagens (usados só via HTML/JS)
+    - app.webmanifest
+    - sw.js
+    - img/app/*.png
+    # fonte servida pelo próprio site (theming/fonts.html)
+    - theming/fonts/*.woff2
 
 website:
     google-analytics: "G-PM1MXTXH7M"
@@ -47,8 +54,17 @@ format:
     monobackgroundcolor: "#151515"
     code-copy: hover
     include-in-header:
-      - theming/font-preconnect.html
+      # fonte pré-carregada, servida pelo próprio site
+      - theming/fonts.html
+      # app (PWA): manifesto, ícones, cor da barra de status e service worker
+      - theming/pwa-head.html
+      # fade entre páginas (precisa estar embutido no HTML)
+      - theming/transition-head.html
+      # tela de abertura do app instalado
+      - theming/app-launch.html
     include-after-body:
       - theming/navbar-active.html
+      # barra de navegação inferior no celular
+      - theming/app-shell.html
 
 editor: source

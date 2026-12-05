@@ -77,7 +77,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-7db2bd4d624aad59327044c4dd6cfb57.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-6f35b8a469ffacebddaa23def0d0c842.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "Nenhum resultado",
@@ -102,10 +102,156 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-PM1MXTXH7M', { 'anonymize_ip': true});
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<!-- JetBrains Mono servida pelo próprio site (WOFF2 do Google Fonts, licença SIL
+     OFL), pré-carregada para já valer na primeira visita. Antes ela vinha por um
+     @import com display=optional: se não chegasse em ~100 ms, a página ficava
+     com a fonte reserva até recarregar. "block" evita o salto do texto (a fonte
+     é pequena e chega antes da primeira pintura). Se trocar um arquivo, dê outro
+     nome a ele (cache). -->
+<link rel="preload" href="../../../theming/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin="">
+<style>
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url("../../../theming/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: block;
+  src: url("../../../theming/fonts/jetbrains-mono-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url("../../../theming/fonts/jetbrains-mono-greek.woff2") format("woff2");
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+</style>
+<!-- App (PWA): manifesto, ícones, cor da barra de status e service worker
+     (requisito para o navegador instalar o site como app). -->
+<link rel="manifest" href="../../../app.webmanifest">
+<meta name="theme-color" content="#0C0C0C">
+<link rel="apple-touch-icon" href="../../../img/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lucas da Silva">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("/sw.js").catch(function () {});
+  });
+}
+</script>
+<!-- Fade entre páginas (View Transitions entre documentos). A regra precisa ficar
+     embutida no <head>: num CSS externo ela pode chegar tarde e o fade falha no
+     site publicado (no preview local, não). O estilo está em styles.scss. -->
+<style>
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+</style>
+<!-- Abertura do app instalado (celular e computador): hexágono do site em vetor e
+     barra de carregamento, por cerca de 1 s, e fade para a página inicial.
+     Aparece só ao abrir o app (na home, uma vez por abertura); no navegador e ao
+     trocar de página, não. Para ver em qualquer navegador: /?abertura
+     Fica embutido no <head> e desenhado em html::before/::after para valer já no
+     primeiro quadro. A barra é de apresentação: avança sozinha e se completa
+     quando a página carrega. -->
+<style>
+html.rd-abrindo { overflow: hidden; }
+html.rd-abrindo::before,
+html.rd-abrindo::after { content: ""; position: fixed; z-index: 2147483000; }
+html.rd-abrindo::before {
+  inset: 0;
+  background: #0c0c0c url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='91 65.3 318 369.4' width='318' height='369.4'%3e%3cpath fill='%233a96dd' fill-rule='evenodd' d='M250 65.3 409 157.1V342.9L250 434.7 91 342.9V157.1ZM250 74.5 99 162V338L250 425.5 401 338V162Z'/%3e%3c/svg%3e") center / min(30vw, 130px) auto no-repeat;
+}
+html.rd-abrindo::after {
+  left: 50%;
+  top: calc(50% + min(17.4vw, 76px) + 28px); /* 28px abaixo do hexágono */
+  width: min(36vw, 160px);
+  height: 4px;
+  transform: translateX(-50%);
+  background: linear-gradient(#3a96dd, #3a96dd) left / 0% 100% no-repeat #333333;
+  animation: rd-barra 0.8s cubic-bezier(0.3, 0.6, 0.3, 1) forwards;
+}
+html.rd-pronto::after { animation: rd-barra-fim 0.18s ease-out forwards; }
+html.rd-saindo::before,
+html.rd-saindo::after { opacity: 0; transition: opacity 0.25s ease; }
+@keyframes rd-barra { to { background-size: 85% 100%; } }
+@keyframes rd-barra-fim { from { background-size: 85% 100%; } to { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  html.rd-abrindo::after { animation: none; background-size: 60% 100%; }
+  html.rd-saindo::before, html.rd-saindo::after { transition: none; }
+}
+@media print {
+  html.rd-abrindo::before, html.rd-abrindo::after { display: none; }
+}
+</style>
+<script>
+(function () {
+  var MINIMO = 800;   // ms antes de começar a sair (com a saída, ~1,2 s)
+  var LIMITE = 4000;  // nunca prende a tela além disto
+  var forcar = /[?&]abertura\b/.test(location.search);
+  var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  var home = location.pathname === "/" || location.pathname === "/index.html";
+  var visto = false;
+  if (app) {
+    try {
+      visto = sessionStorage.getItem("rd-aberto") === "1";
+      sessionStorage.setItem("rd-aberto", "1");
+    } catch (e) {}
+  }
+  if (!forcar && (!app || !home || visto)) return;
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  var raiz = document.documentElement;
+  var inicio = Date.now();
+  var saindo = false;
+  raiz.classList.add("rd-abrindo");
 
+  function sair() {
+    if (saindo) return;
+    saindo = true;
+    raiz.classList.add("rd-pronto");        // completa a barra
+    setTimeout(function () {
+      raiz.classList.add("rd-saindo");      // fade
+      setTimeout(function () {
+        raiz.classList.remove("rd-abrindo", "rd-pronto", "rd-saindo");
+      }, 260);
+    }, 180);
+  }
+  function carregou() { setTimeout(sair, Math.max(0, MINIMO - (Date.now() - inicio))); }
+  if (document.readyState === "complete") carregou();
+  else window.addEventListener("load", carregou);
+  setTimeout(sair, LIMITE);
+})();
+</script>
+<!-- iPhone: imagem mostrada pelo sistema antes de a página existir (sem barra),
+     uma por tamanho de tela. Linhas e imagens geradas por theming/app_assets.py. -->
+<!--ios-inicio-->
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="../../../img/app/ios-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<!--ios-fim-->
 
 
 </head>
@@ -875,6 +1021,34 @@ gtag('config', 'G-PM1MXTXH7M', { 'anonymize_ip': true});
 
 </script>
 
+<!-- Modo app no celular: barra de navegação inferior no lugar do menu hambúrguer
+     (estilos em styles.scss, "Modo app"); no computador ela não aparece. Os links
+     são escritos a partir da raiz (/...) e o Quarto, no render, os torna
+     relativos a cada página. -->
+<nav class="rd-tabbar" aria-label="Navegação principal">
+  <a href="../../../index.html" data-tab="home"><span>Sobre</span></a>
+  <a href="../../../cv/index.html" data-tab="cv"><span>Currículo</span></a>
+  <a href="../../../publications/index.html" data-tab="publications"><span>Publicações</span></a>
+  <a href="../../../blog/index.html" data-tab="blog"><span>Blog</span></a>
+</nav>
+
+<script>
+(function () {
+  // raiz do site, deduzida do endereço de site_libs/ (vale em qualquer pasta)
+  var lib = document.querySelector('script[src*="site_libs/"]');
+  var root = lib ? new URL(lib.src).pathname.replace(/site_libs\/.*$/, "") : "/";
+  var p = "/" + location.pathname.slice(root.length);
+  var tab = /^\/(index\.html)?$/.test(p) ? "home"
+    : /^\/cv\//.test(p) ? "cv"
+    : /^\/publications\//.test(p) ? "publications"
+    : /^\/blog\//.test(p) ? "blog" : "";
+  var ativa = tab && document.querySelector('.rd-tabbar [data-tab="' + tab + '"]');
+  if (ativa) {
+    ativa.classList.add("is-active");
+    ativa.setAttribute("aria-current", "page");
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const isCodeAnnotation = (el) => {

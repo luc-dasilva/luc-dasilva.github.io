@@ -1,0 +1,9 @@
+<!-- Fade entre páginas (View Transitions entre documentos). A regra precisa ficar
+     embutida no <head>: num CSS externo ela pode chegar tarde e o fade falha no
+     site publicado (no preview local, não). O estilo está em styles.scss. -->
+<style>
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+</style>

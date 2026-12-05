@@ -1,0 +1,92 @@
+<!-- Abertura do app instalado (celular e computador): hexágono do site em vetor e
+     barra de carregamento, por cerca de 1 s, e fade para a página inicial.
+     Aparece só ao abrir o app (na home, uma vez por abertura); no navegador e ao
+     trocar de página, não. Para ver em qualquer navegador: /?abertura
+     Fica embutido no <head> e desenhado em html::before/::after para valer já no
+     primeiro quadro. A barra é de apresentação: avança sozinha e se completa
+     quando a página carrega. -->
+<style>
+html.rd-abrindo { overflow: hidden; }
+html.rd-abrindo::before,
+html.rd-abrindo::after { content: ""; position: fixed; z-index: 2147483000; }
+html.rd-abrindo::before {
+  inset: 0;
+  background: #0c0c0c url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='91 65.3 318 369.4' width='318' height='369.4'%3e%3cpath fill='%233a96dd' fill-rule='evenodd' d='M250 65.3 409 157.1V342.9L250 434.7 91 342.9V157.1ZM250 74.5 99 162V338L250 425.5 401 338V162Z'/%3e%3c/svg%3e") center / min(30vw, 130px) auto no-repeat;
+}
+html.rd-abrindo::after {
+  left: 50%;
+  top: calc(50% + min(17.4vw, 76px) + 28px); /* 28px abaixo do hexágono */
+  width: min(36vw, 160px);
+  height: 4px;
+  transform: translateX(-50%);
+  background: linear-gradient(#3a96dd, #3a96dd) left / 0% 100% no-repeat #333333;
+  animation: rd-barra 0.8s cubic-bezier(0.3, 0.6, 0.3, 1) forwards;
+}
+html.rd-pronto::after { animation: rd-barra-fim 0.18s ease-out forwards; }
+html.rd-saindo::before,
+html.rd-saindo::after { opacity: 0; transition: opacity 0.25s ease; }
+@keyframes rd-barra { to { background-size: 85% 100%; } }
+@keyframes rd-barra-fim { from { background-size: 85% 100%; } to { background-size: 100% 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  html.rd-abrindo::after { animation: none; background-size: 60% 100%; }
+  html.rd-saindo::before, html.rd-saindo::after { transition: none; }
+}
+@media print {
+  html.rd-abrindo::before, html.rd-abrindo::after { display: none; }
+}
+</style>
+<script>
+(function () {
+  var MINIMO = 800;   // ms antes de começar a sair (com a saída, ~1,2 s)
+  var LIMITE = 4000;  // nunca prende a tela além disto
+  var forcar = /[?&]abertura\b/.test(location.search);
+  var app = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  var home = location.pathname === "/" || location.pathname === "/index.html";
+  var visto = false;
+  if (app) {
+    try {
+      visto = sessionStorage.getItem("rd-aberto") === "1";
+      sessionStorage.setItem("rd-aberto", "1");
+    } catch (e) {}
+  }
+  if (!forcar && (!app || !home || visto)) return;
+
+  var raiz = document.documentElement;
+  var inicio = Date.now();
+  var saindo = false;
+  raiz.classList.add("rd-abrindo");
+
+  function sair() {
+    if (saindo) return;
+    saindo = true;
+    raiz.classList.add("rd-pronto");        // completa a barra
+    setTimeout(function () {
+      raiz.classList.add("rd-saindo");      // fade
+      setTimeout(function () {
+        raiz.classList.remove("rd-abrindo", "rd-pronto", "rd-saindo");
+      }, 260);
+    }, 180);
+  }
+  function carregou() { setTimeout(sair, Math.max(0, MINIMO - (Date.now() - inicio))); }
+  if (document.readyState === "complete") carregou();
+  else window.addEventListener("load", carregou);
+  setTimeout(sair, LIMITE);
+})();
+</script>
+<!-- iPhone: imagem mostrada pelo sistema antes de a página existir (sem barra),
+     uma por tamanho de tela. Linhas e imagens geradas por theming/app_assets.py. -->
+<!--ios-inicio-->
+<link rel="apple-touch-startup-image" href="/img/app/ios-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/img/app/ios-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<!--ios-fim-->

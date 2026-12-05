@@ -1,0 +1,28 @@
+<!-- Modo app no celular: barra de navegação inferior no lugar do menu hambúrguer
+     (estilos em styles.scss, "Modo app"); no computador ela não aparece. Os links
+     são escritos a partir da raiz (/...) e o Quarto, no render, os torna
+     relativos a cada página. -->
+<nav class="rd-tabbar" aria-label="Navegação principal">
+  <a href="/index.html" data-tab="home"><span>Sobre</span></a>
+  <a href="/cv/index.html" data-tab="cv"><span>Currículo</span></a>
+  <a href="/publications/index.html" data-tab="publications"><span>Publicações</span></a>
+  <a href="/blog/index.html" data-tab="blog"><span>Blog</span></a>
+</nav>
+
+<script>
+(function () {
+  // raiz do site, deduzida do endereço de site_libs/ (vale em qualquer pasta)
+  var lib = document.querySelector('script[src*="site_libs/"]');
+  var root = lib ? new URL(lib.src).pathname.replace(/site_libs\/.*$/, "") : "/";
+  var p = "/" + location.pathname.slice(root.length);
+  var tab = /^\/(index\.html)?$/.test(p) ? "home"
+    : /^\/cv\//.test(p) ? "cv"
+    : /^\/publications\//.test(p) ? "publications"
+    : /^\/blog\//.test(p) ? "blog" : "";
+  var ativa = tab && document.querySelector('.rd-tabbar [data-tab="' + tab + '"]');
+  if (ativa) {
+    ativa.classList.add("is-active");
+    ativa.setAttribute("aria-current", "page");
+  }
+})();
+</script>

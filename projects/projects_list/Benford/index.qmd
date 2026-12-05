@@ -1,7 +1,7 @@
 ---
 title: "Dashboard - Analisando Fraudes com a Lei de Benford"
 date: "2025-04-20"
-image: "img/benford_thumb.png"
+image: "img/benford_thumb.jpg"
 description: "Ferramenta analítica para processos de auditoria, utilizando técnicas estatísticas e visualização de dados para identificar anomalias em transações financeiras."
 monofontoptions: 
   - Scale=0.55
