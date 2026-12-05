@@ -1,5 +1,6 @@
 ---
 title: ""
+pagetitle: "Currículo"
 anchor-sections: false
 toc: false
 ---
@@ -14,9 +15,11 @@ toc: false
 
 [Analista de Dados]{.h5} [FEV 2026 -- ATUALMENTE]{.cv-date}
 
-- Desenvolvimento de relatórios e dashboards interativos.
-- Automação de processos de BI.
-- Análise e visualização de dados.
+- Desenvolvimento de uma plataforma web interna de relatórios e dashboard em Quarto, com acesso restrito por e-mail na Cloudflare e instalável como aplicativo no celular e no computador via PWA.
+- Automação em R dos relatórios mensais (gerencial geral, de qualidade e individuais por escrevente, em HTML e PDF) a partir de um banco de dados SQLite.
+- Criação de dashboard interativo, com filtros por período, tipo de escritura e escrevente (Quarto Dashboard, JavaScript, Echarts, Reactable).
+- Definição e documentação de indicadores de arrecadação, volume, ticket médio, comparativos mensais e anuais e participação de mercado, integrando fontes externas como ITBI, SARE e CRECI.
+- Adaptação dos relatórios para mobile e otimização do tamanho e do carregamento das páginas.
 
 ::: {.d-inline-flex style="align-items:baseline"}
 ::: p-2
@@ -27,8 +30,8 @@ toc: false
 [Assistente de Auditoria]{.h5} [NOV 2025 -- FEV 2026]{.cv-date}
 
 - Uso de código para análise de grandes volumes de notas fiscais e extratos bancários, rastreando fluxo financeiro e identificando padrões não detectáveis manualmente.
-- Detecção de fraudes via testes estatísticos contra superfaturamento, desvio de recursos, confusão patrimonial e falhas fiscais.
-- Confronto de períodos e entidades para medir eficiência e identificar má-fé.
+- Identificação de indícios de fraude via testes estatísticos contra superfaturamento, desvio de recursos, confusão patrimonial e falhas fiscais.
+- Confronto de períodos e entidades para medir eficiência e apontar indícios de irregularidades.
 - Cruzamento de análise digital com depoimentos e trabalho de campo.
 - Elaboração de relatórios técnicos com achados e recomendações de controle interno.
 
@@ -45,9 +48,8 @@ toc: false
 
 [Assistente de Pesquisa]{.h5} [SET 2022 -- NOV 2025]{.cv-date}
 
-- Pesquisador bolsista com atuação na linha de pesquisa de finanças empíricas.
-- Desenvolvimento de habilidades em R, Tidyverse, Shiny e Quarto aplicadas a projetos acadêmicos em Data Science, Estatística e Finanças.
-- Participação em publicações e congressos científicos (XIX Congresso Anpcont).
+- Pesquisador bolsista em finanças empíricas, aplicando R (Tidyverse, Shiny e Quarto) em ciência de dados.
+- Autoria e coautoria em publicações e congressos acadêmicos.
 
 ::: {.d-inline-flex style="align-items:baseline"}
 ::: p-2
@@ -70,8 +72,12 @@ toc: false
 [Bacharelado em Ciências Contábeis]{.h5} [MAR 2020 -- MAI 2026]{.cv-date}
 
 - CRA: 9.26
-- Láurea Acadêmica
-- Atividades extracurriculares: pesquisa quantitativa, programas de extensão, congressos acadêmicos.
+- Láurea Acadêmica.
+- Atividades extracurriculares: 
+    - Assistente de pesquisa em projetos de iniciação científica.
+    - Participações em congressos acadêmicos.
+    - Participante em projetos de extensão acadêmica.
+    - Organizador de *workshops*.
 
 ::: {.d-inline-flex style="align-items:baseline"}
 ::: p-2
@@ -81,7 +87,7 @@ toc: false
 
 [Curso de Língua Inglesa]{.h5} [MAI 2019 -- JUL 2020]{.cv-date}
 
-- Conclusão do curso com bolsa de estudos pós-intercâmbio.
+- Bolsa de estudos e ingresso direto no último módulo após avaliação de proficiência.
 
 ::: {.d-inline-flex style="align-items:baseline"}
 ::: p-2
@@ -91,34 +97,46 @@ toc: false
 
 [Intercâmbio — Programa Gira Mundo]{.h5} [SET 2018 -- FEV 2019]{.cv-date}
 
-- Intercâmbio estadual de seis meses em Ontário, Canadá.
+- Intercâmbio estadual de seis meses na província de Ontário, Canadá.
 - Bolsa de estudos concedida pelo governo do estado da Paraíba.
 
 ## Habilidades
 
 [Conhecimento Técnico e Ferramentas]{.h5}
 
-- Contabilidade, Estatística, Finanças, Auditoria, Informática
-- **Data Science:** Microsoft Excel, Google Sheets, R (Tidyverse, Shiny, Quarto), Python, SQL
-- **BI e Visualização:** Power BI, Tableau
-- **Documentação:** Markdown, LaTeX, Typst, Git, GitHub
+- **Dados:** R (Tidyverse, Shiny, Quarto), Python, SQL (SQLite), Excel, Google Sheets
+- **Visualização e BI:** Quarto Dashboard, Highcharts, Power BI, Reactable
+- **Web e publicação:** HTML, CSS, JavaScript, Cloudflare, Git, GitHub
+- **Documentação:** Markdown, LaTeX, Typst
+- **Áreas:** Contabilidade, Estatística, Finanças, Auditoria
 
 [Idiomas]{.h5}
 
 - Português — nativo
-- Inglês — fluente (C2, EF SET 2025)
+- Inglês — fluente (nível proficiente C2, EF SET 2025)
 
 ## Certificações
 
-- **XXXIII Encontro de Iniciação Científica** | Universidade Federal da Paraíba | 2025
-- **XIX Congresso Anpcont** | Anpcont | 2025
+[Cursos]{.h5}
+
 - **Data Analyst Associate** | Datacamp | 2025
-- **Microsoft Excel 2016 — Avançado** | Fundação Bradesco | 2025
+- **Microsoft Excel Avançado** | Fundação Bradesco | 2025
 - **Forensic Accounting and Fraud Examination** | West Virginia University | 2025
 - **Auditing II: The Practice of Auditing** | University of Illinois | 2025
 - **EF SET English Certificate (C2 Proficient)** | Education First | 2025
 - **Auditing I: Conceptual Foundations** | University of Illinois | 2024
+
+[Congressos e Eventos]{.h5}
+
+- **XX Congresso Anpcont** | Anpcont | 2026
+- **L EnAnpad** | ANPAD | 2026
+- **XIX Congresso Anpcont** | Anpcont | 2025
+- **XXXIII Encontro de Iniciação Científica** | Universidade Federal da Paraíba | 2025
 - **XXXII Encontro de Iniciação Científica** | Universidade Federal da Paraíba | 2024
+
+[Premiações]{.h5}
+
+- **Láurea Acadêmica** | UFPB | 2026
 
 ## Projetos
 

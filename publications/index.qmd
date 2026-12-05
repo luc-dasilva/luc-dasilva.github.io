@@ -1,5 +1,6 @@
 ---
 title: ""
+pagetitle: "Publicações"
 anchor-sections: false
 toc: false
 ---

@@ -1,7 +1,7 @@
 ---
 title: "[OFF-TOPIC] Talento é superestimado"
 date: "2026-08-23"
-description: "Um resumo sobre por que a prática deliberada, e não o talento inato, é o verdadeiro fator por trás do desempenho de excelência."
+description: "Por que a prática deliberada, e não o talento inato, é o verdadeiro fator por trás do desempenho de excelência."
 image: "img/practice.jpg"
 toc: false
 monofontoptions: 
