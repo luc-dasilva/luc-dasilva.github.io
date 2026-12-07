@@ -1,0 +1,42 @@
+---
+title: Lucas da Silva
+subtitle: Data Analyst/Scientist
+image: ../img/MrFox.webp
+page-layout: full
+title-block-banner: false
+about:
+  template: trestles
+  image-shape: round
+  image-width: 12rem
+  links:
+    - icon: linkedin
+      text: LINKEDIN
+      href: https://www.linkedin.com/in/luc-dasilva/
+      target: _blank
+    - icon: envelope-fill
+      text: EMAIL
+      href: mailto:lucdasilva.data@gmail.com
+      target: _blank
+    - icon: github
+      text: GITHUB
+      href: https://github.com/luc-dasilva
+      target: _blank
+    - icon: book-fill
+      text: LATTES
+      href: https://lattes.cnpq.br/8704813354955934
+      target: _blank
+    - icon: mortarboard-fill
+      text: ORCID
+      href: https://orcid.org/0009-0000-7615-168X
+      target: _blank
+---
+
+Hi! I'm Lucas da Silva, and I hold a bachelor's degree in Accounting from the [Federal University of Paraíba](https://www.ufpb.br/){.external target="_blank"}.
+
+As a student, I was selected for the [Gira Mundo](https://paraiba.pb.gov.br/diretas/secretaria-da-educacao/programas/gira-mundo/gira-mundo-estudantes){.external target="_blank"} exchange program, which gave me the chance to study in the province of Ontario, Canada, for six months. Back in Brazil, I was awarded a scholarship at the CCAA language school, where I completed the English course. I later worked as an English teacher.
+
+Throughout my degree, I took part in several university outreach programs and was a scholarship-funded researcher in **empirical finance**, where I built skills in the [R programming language](https://www.r-project.org/about.html){.external target="_blank"}, its libraries, such as the [Tidyverse](https://www.tidyverse.org/){.external target="_blank"}, and its frameworks, such as [Shiny](https://shiny.posit.co/){.external target="_blank"} and [Quarto](https://quarto.org/){.external target="_blank"}. These experiences gave me a solid foundation in **Data Analysis**, **Statistics** and **Finance**, and eventually sparked my interest in other tools, such as **Python** and **SQL**, as well as in professional fields such as **Data Analysis**, **Data Science**, **FP&A** and **Business Analytics**.
+
+I currently work as a data analyst at the 7th Notary Office of João Pessoa, where I build automated reports, dashboards and an internal indicator platform to support management.
+
+Outside work, I'm interested in technology, board games, square-block games, evidence-based public policy, urbanism, learning and science at the frontier of knowledge.

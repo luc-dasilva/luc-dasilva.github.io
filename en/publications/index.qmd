@@ -1,0 +1,20 @@
+---
+title: ""
+pagetitle: "Publications"
+anchor-sections: false
+toc: false
+---
+
+## Conference Papers
+
+[Is the foreign investor rational? Evidence from the five factors in Latin America]{.h5} [NOV 2026]{.cv-date}
+
+Wickboldt, L. A., **da Silva, L. G.**, Silva, G. R. A., & Holanda, F. M. de A. (2026, November). *O investidor estrangeiro é racional? Evidências a partir dos cinco fatores na América Latina* [Is the foreign investor rational? Evidence from the five factors in Latin America] [Paper presentation]. XX Congresso Anpcont, Natal, RN, Brazil.
+
+[Five factors in the emerging world: does global uncertainty matter?]{.h5} [SEP 2026]{.cv-date}
+
+**da Silva, L. G.**, Wickboldt, L. A., & Passos, L. C. (2026, September). *Cinco fatores no mundo emergente: a incerteza global importa?* [Five factors in the emerging world: does global uncertainty matter?] [Paper presentation]. EnANPAD 2026, Fortaleza, CE, Brazil.
+
+[The five-factor pricing model in Latin America: which uncertainty matters?]{.h5} [DEC 2025]{.cv-date}
+
+**da Silva, L. G.**, Wickboldt, L. A., Passos, L. C., Silva, G. R. A., & Cabral, L. M. M. do A. C. (2025, December). *O modelo de precificação de cinco fatores na América Latina: qual incerteza importa?* [The five-factor pricing model in Latin America: which uncertainty matters?] [Paper presentation]. XIX Congresso Anpcont, Brasília, DF, Brazil.

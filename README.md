@@ -12,6 +12,13 @@ mesmo `quarto render`. O tema do PDF (fundo branco) está em `theming/cv/` (Typs
 o cabeçalho com nome e contatos em `theming/cv/typst-show.typ`. A fonte usada pelo PDF fica em
 `theming/fonts/ttf/` (JetBrains Mono, licença SIL OFL).
 
+## Inglês (EN-US)
+
+Sobre, Currículo (página e PDF) e Publicações têm cópia em `en/`; blog e projetos
+ficam só em português. **Ao editar uma página em português, edite também a de
+`en/`.** O menu de idioma é o ícone de tradução na navbar (`_quarto.yml`), e
+`theming/i18n.html` troca os rótulos e links da navegação nas páginas em inglês.
+
 ## App (PWA) e desempenho
 
 - **Instalável** como app: `app.webmanifest`, `sw.js` (não guarda páginas; sem

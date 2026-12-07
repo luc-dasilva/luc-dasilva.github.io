@@ -41,7 +41,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9ba37321fcab0c8f7bf018fa1ae684e5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-0f2d97b3c6ee778220f97c27d08b1a70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "Nenhum resultado",
@@ -260,10 +260,27 @@ html.rd-saindo::after { opacity: 0; transition: opacity 0.25s ease; }
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="mailto:lucasgomes.wdcs@gmail.com" target="_blank"> <i class="bi bi-envelope-fill" role="img">
+    <a class="nav-link" href="mailto:lucdasilva.data@gmail.com" target="_blank"> <i class="bi bi-envelope-fill" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-bi-translate" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-translate" role="img" aria-label="Idioma / Language">
+</i> 
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-bi-translate">    
+        <li>
+    <a class="dropdown-item" href="./index.html">
+ <span class="dropdown-text">PT-BR (padrão)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./en/index.html">
+ <span class="dropdown-text">EN-US</span></a>
+  </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -361,7 +378,8 @@ html.rd-saindo::after { opacity: 0; transition: opacity 0.25s ease; }
   // raiz do site, deduzida do endereço de site_libs/ (vale em qualquer pasta)
   var lib = document.querySelector('script[src*="site_libs/"]');
   var root = lib ? new URL(lib.src).pathname.replace(/site_libs\/.*$/, "") : "/";
-  var p = "/" + location.pathname.slice(root.length);
+  // as páginas em inglês (en/) usam as mesmas abas
+  var p = "/" + location.pathname.slice(root.length).replace(/^en\//, "");
   var tab = /^\/(index\.html)?$/.test(p) ? "home"
     : /^\/cv\//.test(p) ? "cv"
     : /^\/publications\//.test(p) ? "publications"
@@ -371,6 +389,66 @@ html.rd-saindo::after { opacity: 0; transition: opacity 0.25s ease; }
     ativa.classList.add("is-active");
     ativa.setAttribute("aria-current", "page");
   }
+})();
+</script>
+<!-- Idioma: PT-BR é o padrão; Sobre, Currículo e Publicações têm cópia em en/.
+     A navbar e a barra inferior são geradas em português, então nas páginas em
+     inglês este script troca rótulos e links. Páginas sem tradução (blog,
+     projetos) seguem o último idioma usado. -->
+<script>
+(function () {
+  var TRADUZIDAS = { "index.html": "About", "cv/index.html": "Resume", "publications/index.html": "Publications" };
+
+  var lib = document.querySelector('script[src*="site_libs/"]');
+  var raiz = lib ? new URL(lib.src).pathname.replace(/site_libs\/.*$/, "") : "/";
+  // caminho da página a partir da raiz, sempre com o nome do arquivo
+  function relativo(caminho) {
+    var p = caminho.slice(raiz.length);
+    return p === "" || /\/$/.test(p) ? p + "index.html" : p;
+  }
+
+  var pagina = relativo(location.pathname);
+  var emIngles = pagina.indexOf("en/") === 0;
+  var base = emIngles ? pagina.slice(3) : pagina;
+  var traduzida = TRADUZIDAS.hasOwnProperty(base);
+
+  function lembrar(idioma) { try { localStorage.setItem("rd-idioma", idioma); } catch (e) {} }
+  var idioma = emIngles ? "en" : "pt";
+  if (traduzida) {
+    lembrar(idioma);
+  } else {
+    try { idioma = localStorage.getItem("rd-idioma") === "en" ? "en" : "pt"; } catch (e) {}
+  }
+
+  if (idioma === "en") {
+    // só os links do menu: os ícones da direita (redes, idioma) ficam como estão
+    document.querySelectorAll("nav.navbar .navbar-nav.me-auto a.nav-link, .rd-tabbar a").forEach(function (a) {
+      var destino = relativo(new URL(a.href, location.href).pathname).replace(/^en\//, "");
+      if (!TRADUZIDAS.hasOwnProperty(destino)) return;
+      a.href = raiz + "en/" + destino;
+      (a.querySelector("span") || a).textContent = TRADUZIDAS[destino];
+      if (destino === base && emIngles && !a.closest(".rd-tabbar")) a.classList.add("active");
+    });
+  }
+
+  // menu de idioma: cada opção leva à mesma página no outro idioma
+  var icone = document.querySelector("nav.navbar i.bi-translate");
+  var menu = icone && icone.closest(".dropdown");
+  if (!menu) return;
+  menu.classList.add("rd-idioma");
+  // o botão é só um ícone: dá um nome a ele para leitores de tela
+  menu.querySelector(".dropdown-toggle").setAttribute("aria-label", "Idioma / Language");
+  var opcoes = menu.querySelectorAll("a.dropdown-item");
+  if (opcoes.length < 2) return;
+
+  opcoes[0].href = raiz + (traduzida ? base : pagina);
+  opcoes[1].href = raiz + (traduzida ? "en/" + base : "en/index.html");
+  if (idioma === "en") (opcoes[0].querySelector("span") || opcoes[0]).textContent = "PT-BR (default)";
+  [["pt", opcoes[0]], ["en", opcoes[1]]].forEach(function (par) {
+    par[1].classList.toggle("rd-idioma-atual", par[0] === idioma);
+    if (par[0] === idioma) par[1].setAttribute("aria-current", "true");
+    par[1].addEventListener("click", function () { lembrar(par[0]); });
+  });
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">

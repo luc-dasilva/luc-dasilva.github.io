@@ -23,6 +23,8 @@ filters:
 ::: {.content-visible when-format="html"}
 ::: {.cv-baixar}
 [`<i class="bi bi-download" aria-hidden="true"></i>`{=html} Baixar em PDF](curriculo-lucas-da-silva.pdf){.btn .btn-primary download="curriculo-lucas-da-silva.pdf"}
+
+[PT-BR]{.cv-baixar-idioma}
 :::
 :::
 

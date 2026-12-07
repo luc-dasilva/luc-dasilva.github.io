@@ -17,8 +17,8 @@
   )
 ]
 
-#let curriculo(nome: [], funcao: [], contatos: (), doc) = {
-  set text(font: "JetBrains Mono", size: 8.5pt, fill: tui-fg, lang: "pt", region: "BR", ligatures: false)
+#let curriculo(nome: [], funcao: [], contatos: (), idioma: "pt", regiao: "BR", doc) = {
+  set text(font: "JetBrains Mono", size: 8.5pt, fill: tui-fg, lang: idioma, region: regiao, ligatures: false)
   // entrelinha 1,65, como no site (o leading do Typst é só o vão entre as linhas:
   // 1,65 menos a altura das maiúsculas)
   set par(leading: 0.92em, spacing: 1.1em, justify: false)

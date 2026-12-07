@@ -1,0 +1,178 @@
+---
+title: ""
+pagetitle: "Resume"
+anchor-sections: false
+toc: false
+# A página (HTML) e o PDF saem deste mesmo arquivo
+format:
+  html:
+    # sem o bloco "Outros formatos": o botão abaixo faz esse papel
+    format-links: false
+  typst:
+    output-file: resume-lucas-da-silva.pdf
+    lang: en-US
+    # cabeçalho do PDF em inglês (theming/cv/typst-show.typ)
+    cv-en: true
+    font-paths: ../../theming/fonts/ttf
+    template-partials:
+      - ../../theming/cv/typst-template.typ
+      - ../../theming/cv/page.typ
+      - ../../theming/cv/typst-show.typ
+filters:
+  - ../../theming/cv/cv.lua
+---
+
+::: {.content-visible when-format="html"}
+::: {.cv-baixar}
+[`<i class="bi bi-download" aria-hidden="true"></i>`{=html} PDF Download](resume-lucas-da-silva.pdf){.btn .btn-primary download="resume-lucas-da-silva.pdf"}
+
+[EN-US]{.cv-baixar-idioma}
+:::
+:::
+
+## Experience
+
+::: {.d-inline-flex style="align-items:baseline"}
+::: p-2
+### Cartório Sidnei Perfeito
+:::
+:::
+
+[Data Analyst]{.h5} [FEB 2026 -- PRESENT]{.cv-date}
+
+- Developed an internal web platform for reports and dashboards in Quarto, with email-restricted access on Cloudflare, installable as an app on phones and computers as a PWA.
+- Automated the monthly reports in R (overall management, quality and individual per-clerk reports, in HTML and PDF) from a SQLite database.
+- Built an interactive dashboard with filters by period, deed type and clerk (Quarto Dashboard, JavaScript, Echarts, Reactable).
+- Defined and documented indicators for revenue, volume, average ticket, month-over-month and year-over-year comparisons and market share, integrating external sources such as ITBI, SARE and CRECI.
+- Adapted the reports for mobile and optimized page size and loading.
+
+::: {.d-inline-flex style="align-items:baseline"}
+::: p-2
+### BR Auditoria
+:::
+:::
+
+[Audit Assistant]{.h5} [NOV 2025 -- FEB 2026]{.cv-date}
+
+- Used code to analyze large volumes of invoices and bank statements, tracing cash flows and identifying patterns that could not be detected manually.
+- Identified red flags of fraud through statistical tests for overbilling, misappropriation of funds, commingling of assets and tax irregularities.
+- Compared periods and entities to measure efficiency and point out signs of irregularities.
+- Cross-checked digital analysis against testimonies and fieldwork.
+- Wrote technical reports with findings and internal control recommendations.
+
+[Audit Intern]{.h5} [AUG 2025 -- NOV 2025]{.cv-date}
+
+- Supported data-driven investigative audit activities.
+- Analyzed tax and financial documents to identify inconsistencies.
+
+::: {.d-inline-flex style="align-items:baseline"}
+::: p-2
+### Federal University of Paraíba
+:::
+:::
+
+[Research Assistant]{.h5} [SEP 2022 -- NOV 2025]{.cv-date}
+
+- Scholarship-funded researcher in empirical finance, applying R (Tidyverse, Shiny and Quarto) to data science.
+- Authored and co-authored academic publications and conference papers.
+
+::: {.d-inline-flex style="align-items:baseline"}
+::: p-2
+### Colégio Novo Astral
+:::
+:::
+
+[English Teacher]{.h5} [JAN 2021 -- DEC 2021]{.cv-date}
+
+- Taught English to middle school classes.
+
+## Education
+
+::: {.d-inline-flex style="align-items:baseline"}
+::: p-2
+### Federal University of Paraíba
+:::
+:::
+
+[Bachelor's Degree in Accounting]{.h5} [MAR 2020 -- MAY 2026]{.cv-date}
+
+- GPA (CRA): 9.26/10
+- Academic Honors.
+- Extracurricular activities:
+    - Research assistant in undergraduate research projects.
+    - Participation in academic conferences.
+    - Participant in university outreach projects.
+    - Workshop organizer.
+
+::: {.d-inline-flex style="align-items:baseline"}
+::: p-2
+### Centro de Cultura Anglo Americana (CCAA)
+:::
+:::
+
+[English Language Course]{.h5} [MAY 2019 -- JUL 2020]{.cv-date}
+
+- Scholarship and direct entry into the final level after a proficiency assessment.
+
+::: {.d-inline-flex style="align-items:baseline"}
+::: p-2
+### Walkerton District Community School
+:::
+:::
+
+[Exchange Student — Gira Mundo Program]{.h5} [SEP 2018 -- FEB 2019]{.cv-date}
+
+- Six-month state-sponsored exchange in the province of Ontario, Canada.
+- Scholarship granted by the Paraíba state government.
+
+## Skills
+
+[Technical Skills and Tools]{.h5}
+
+- **Data:** R (Tidyverse, Shiny, Quarto), Python, SQL (SQLite), Excel, Google Sheets
+- **Visualization and BI:** Quarto Dashboard, Highcharts, Power BI, Reactable
+- **Web and publishing:** HTML, CSS, JavaScript, Cloudflare, Git, GitHub
+- **Documentation:** Markdown, LaTeX, Typst
+- **Fields:** Accounting, Statistics, Finance, Auditing
+
+[Languages]{.h5}
+
+- Portuguese — native
+- English — fluent (C2 Proficient, EF SET 2025)
+
+## Certifications
+
+[Courses]{.h5}
+
+- **Data Analyst Associate** | Datacamp | 2025
+- **Advanced Microsoft Excel** | Fundação Bradesco | 2025
+- **Forensic Accounting and Fraud Examination** | West Virginia University | 2025
+- **Auditing II: The Practice of Auditing** | University of Illinois | 2025
+- **EF SET English Certificate (C2 Proficient)** | Education First | 2025
+- **Auditing I: Conceptual Foundations** | University of Illinois | 2024
+
+[Conferences and Events]{.h5}
+
+- **XX Anpcont Congress** | Anpcont | 2026
+- **L EnAnpad** | ANPAD | 2026
+- **XIX Anpcont Congress** | Anpcont | 2025
+- **XXXIII Undergraduate Research Meeting** | UFPB | 2025
+- **XXXII Undergraduate Research Meeting** | UFPB | 2024
+
+[Awards]{.h5}
+
+- **Academic Honors (Láurea Acadêmica)** | UFPB | 2026
+
+## Projects
+
+[[IndicadoresB3]{.h5}](../../projects/projects_list/IndB3/index.qmd) [2025]{.cv-date}
+
+Dashboard of financial indicators for companies listed on B3, the Brazilian stock exchange, covering valuation multiples, profitability and leverage.
+
+[[Benford's Law]{.h5}](../../projects/projects_list/Benford/index.qmd) [2025]{.cv-date}
+
+Financial fraud analysis dashboard based on Benford's Law, applied to the audit of accounting and tax data.
+
+[[Investiramente]{.h5}](https://www.instagram.com/investiramente/){.external target="_blank"} [2024 - 2025]{.cv-date}
+
+Independent portal offering reliable, high-quality information on economics and finance in a simple and accessible way for all audiences.

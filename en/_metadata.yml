@@ -1,0 +1,5 @@
+# Versão em inglês (EN-US) do Sobre, do Currículo e das Publicações. Os textos
+# espelham as páginas em português: ao editar uma, edite a outra.
+format:
+  html:
+    lang: en

@@ -1,7 +1,10 @@
 // Dados do cabeçalho do PDF (no site eles estão na página inicial e na navbar)
 #show: curriculo.with(
   nome: [Lucas da Silva],
-  funcao: [Analista/Cientista de Dados],
+  funcao: [$if(cv-en)$Data Analyst/Scientist$else$Analista/Cientista de Dados$endif$],
+  // idioma do texto (hifenização e aspas)
+  idioma: "$if(cv-en)$en$else$pt$endif$",
+  regiao: "$if(cv-en)$US$else$BR$endif$",
   contatos: (
     (
       link("mailto:lucdasilva.data@gmail.com")[lucdasilva.data\@gmail.com],

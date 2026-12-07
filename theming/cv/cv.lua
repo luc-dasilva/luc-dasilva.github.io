@@ -14,7 +14,8 @@ end
 
 -- links relativos para páginas do site viram endereços completos
 local function Link(el)
-  local caminho = el.target:match("^%.%./(projects/.*)$")
+  -- "../projects/..." (português) ou "../../projects/..." (en/)
+  local caminho = el.target:match("^%.%./.-(projects/.*)$")
   if caminho then
     el.target = SITE .. (caminho:gsub("index%.%a+$", ""))
     return el

@@ -134,6 +134,30 @@ nav .nav-item:not(.compact) {
   }
 }
 
+// ── Menu de idioma ───────────────────────────────────────────────────────────
+// só o ícone, como os de redes sociais (theming/i18n.html marca o .rd-idioma)
+nav.navbar .rd-idioma {
+  .dropdown-toggle::after { display: none; }
+
+  .dropdown-menu {
+    min-width: max-content;
+    padding: 0;
+    background-color: $tui-bg;
+    border: 1px solid $tui-blue;
+  }
+
+  .dropdown-item {
+    padding: 6px 12px;
+    color: $tui-fg;
+    font-size: 12px;
+    font-weight: 700;
+
+    &:hover, &:focus { background-color: $tui-bg-dim; color: $tui-blue; }
+    &.active { background-color: transparent; }
+    &.rd-idioma-atual { background-color: $tui-blue-dark; color: $tui-fg; }
+  }
+}
+
 // ── About (trestles) ─────────────────────────────────────────────────────────
 @media (min-width: 992px) {
   div.quarto-about-trestles .about-entity {
@@ -346,10 +370,20 @@ div.card-text.listing-description {
   letter-spacing: 0.04em;
 }
 
-// Botão "Baixar em PDF"
+// Botão "Baixar em PDF" com o idioma do arquivo embaixo
 .cv-baixar {
-  display: flex;
-  justify-content: flex-end;
+  width: fit-content;
+  margin-left: auto;
+  text-align: center;
+
+  p { margin: 0; }
+
+  .cv-baixar-idioma {
+    display: block;
+    margin-top: 4px;
+    color: $tui-dim-text;
+    font-size: 0.75em;
+  }
 
   .btn {
     font-weight: 700;
@@ -392,7 +426,17 @@ $rd-tab-h: 48px;
     justify-content: flex-end;
   }
 
-  nav.navbar .navbar-nav.navbar-nav-scroll.ms-auto { margin-top: 0; }
+  nav.navbar .navbar-nav.navbar-nav-scroll.ms-auto {
+    margin-top: 0;
+    overflow: visible; // senão o menu de idioma fica cortado
+  }
+
+  nav.navbar .rd-idioma .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: auto;
+  }
 
   .rd-tabbar {
     position: fixed;

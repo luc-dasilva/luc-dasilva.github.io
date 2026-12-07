@@ -37,8 +37,16 @@ website:
           href: https://github.com/luc-dasilva
           target: _blank
         - icon: envelope-fill
-          href: mailto:lucasgomes.wdcs@gmail.com
+          href: mailto:lucdasilva.data@gmail.com
           target: _blank
+        # troca de idioma; theming/i18n.html leva à mesma página no outro idioma
+        - icon: translate
+          aria-label: Idioma / Language
+          menu:
+            - text: PT-BR (padrão)
+              href: index.qmd
+            - text: EN-US
+              href: en/index.qmd
 
 format:
   html:
@@ -66,5 +74,7 @@ format:
       - theming/navbar-active.html
       # barra de navegação inferior no celular
       - theming/app-shell.html
+      # idioma da navegação (PT-BR / EN-US); depois da barra inferior
+      - theming/i18n.html
 
 editor: source

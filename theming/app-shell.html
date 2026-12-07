@@ -14,7 +14,8 @@
   // raiz do site, deduzida do endereço de site_libs/ (vale em qualquer pasta)
   var lib = document.querySelector('script[src*="site_libs/"]');
   var root = lib ? new URL(lib.src).pathname.replace(/site_libs\/.*$/, "") : "/";
-  var p = "/" + location.pathname.slice(root.length);
+  // as páginas em inglês (en/) usam as mesmas abas
+  var p = "/" + location.pathname.slice(root.length).replace(/^en\//, "");
   var tab = /^\/(index\.html)?$/.test(p) ? "home"
     : /^\/cv\//.test(p) ? "cv"
     : /^\/publications\//.test(p) ? "publications"
