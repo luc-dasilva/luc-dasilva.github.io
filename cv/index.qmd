@@ -3,7 +3,28 @@ title: ""
 pagetitle: "Currículo"
 anchor-sections: false
 toc: false
+# A página (HTML) e o PDF saem deste mesmo arquivo
+format:
+  html:
+    # sem o bloco "Outros formatos": o botão abaixo faz esse papel
+    format-links: false
+  typst:
+    output-file: curriculo-lucas-da-silva.pdf
+    lang: pt-BR
+    font-paths: ../theming/fonts/ttf
+    template-partials:
+      - ../theming/cv/typst-template.typ
+      - ../theming/cv/page.typ
+      - ../theming/cv/typst-show.typ
+filters:
+  - ../theming/cv/cv.lua
 ---
+
+::: {.content-visible when-format="html"}
+::: {.cv-baixar}
+[`<i class="bi bi-download" aria-hidden="true"></i>`{=html} Baixar em PDF](curriculo-lucas-da-silva.pdf){.btn .btn-primary download="curriculo-lucas-da-silva.pdf"}
+:::
+:::
 
 ## Experiência
 
@@ -131,8 +152,8 @@ toc: false
 - **XX Congresso Anpcont** | Anpcont | 2026
 - **L EnAnpad** | ANPAD | 2026
 - **XIX Congresso Anpcont** | Anpcont | 2025
-- **XXXIII Encontro de Iniciação Científica** | Universidade Federal da Paraíba | 2025
-- **XXXII Encontro de Iniciação Científica** | Universidade Federal da Paraíba | 2024
+- **XXXIII Encontro de Iniciação Científica** | UFPB | 2025
+- **XXXII Encontro de Iniciação Científica** | UFPB | 2024
 
 [Premiações]{.h5}
 

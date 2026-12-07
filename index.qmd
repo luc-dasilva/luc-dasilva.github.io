@@ -15,7 +15,7 @@ about:
       target: _blank
     - icon: envelope-fill
       text: EMAIL
-      href: mailto:lucasgomes.wdcs@gmail.com
+      href: mailto:lucdasilva.data@gmail.com
       target: _blank
     - icon: github
       text: GITHUB

@@ -346,6 +346,19 @@ div.card-text.listing-description {
   letter-spacing: 0.04em;
 }
 
+// Botão "Baixar em PDF"
+.cv-baixar {
+  display: flex;
+  justify-content: flex-end;
+
+  .btn {
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: none;
+    text-decoration: none;
+  }
+}
+
 // Separador entre entradas do CV
 #quarto-document-content hr {
   border: none;

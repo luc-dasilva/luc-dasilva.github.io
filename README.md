@@ -5,6 +5,13 @@ Este é o repositório do meu website pessoal/profissional, desenvolvido utiliza
 O GitHub Pages serve a pasta `docs/`: renderize antes do commit (`quarto render`;
 o post do Tidyverse executa R com os pacotes do `renv`).
 
+## Currículo em PDF
+
+`cv/index.qmd` gera a página e o PDF (`docs/cv/curriculo-lucas-da-silva.pdf`) no
+mesmo `quarto render`. O tema do PDF (fundo branco) está em `theming/cv/` (Typst), e
+o cabeçalho com nome e contatos em `theming/cv/typst-show.typ`. A fonte usada pelo PDF fica em
+`theming/fonts/ttf/` (JetBrains Mono, licença SIL OFL).
+
 ## App (PWA) e desempenho
 
 - **Instalável** como app: `app.webmanifest`, `sw.js` (não guarda páginas; sem
