@@ -313,12 +313,5 @@
     "title": "Dashboard - IndicadoresB3",
     "section": "Considerações Técnicas",
     "text": "Considerações Técnicas\nO projeto utiliza diversas bibliotecas R para processamento e visualização:\n\ntidyverse: Para importação, limpeza e transformação de dados\nshiny e bs4Dash: Para a interface interativa\necharts4r: Para visualizações gráficas dinâmicas\nreactable: Para tabelas interativas responsivas\n\nOs dados financeiros são processados seguindo as práticas contábeis padrozinadas, com ajustes para garantir a comparabilidade entre diferentes empresas e períodos."
-  },
-  {
-    "objectID": "cv/index.html#projetos",
-    "href": "cv/index.html#projetos",
-    "title": "Lucas da Silva",
-    "section": "Projetos",
-    "text": "Projetos\nIndicadoresB3 2025\nDashboard de indicadores financeiros das empresas listadas na B3, com análise de múltiplos, rentabilidade e endividamento.\nLei de Benford 2025\nDashboard de análise de fraudes financeiras baseado na Lei de Benford, aplicado à auditoria de dados contábeis e fiscais.\nInvestiramente 2024 - 2025\nPortal independente de informações confiáveis e de qualidade sobre economia e finanças de maneira simplificada e acessível para todos os públicos."
   }
 ]
