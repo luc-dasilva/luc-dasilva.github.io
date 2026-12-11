@@ -24,7 +24,7 @@ filters:
 
 ::: {.content-visible when-format="html"}
 ::: {.cv-baixar}
-[`<i class="bi bi-download" aria-hidden="true"></i>`{=html} PDF Download](resume-lucas-da-silva.pdf){.btn .btn-primary download="resume-lucas-da-silva.pdf"}
+[`<i class="bi bi-download" aria-hidden="true"></i>`{=html}PDF Download](resume-lucas-da-silva.pdf){.btn .btn-primary download="resume-lucas-da-silva.pdf"}
 
 [EN-US]{.cv-baixar-idioma}
 :::
@@ -40,6 +40,8 @@ filters:
 
 [Data Analyst]{.h5} [FEB 2026 -- PRESENT]{.cv-date}
 
+- Structured the office's operational controls: standardized and cleaned unstandardized spreadsheets (incorrect, duplicate and missing data) and documented processes and data.
+- Created a previously nonexistent control for deeds sent to registry offices, tracking send date, submission method, registry requirements and return or registration date, providing monthly visibility into how many deeds were registered or still pending.
 - Developed an internal web platform for reports and dashboards in Quarto, with email-restricted access on Cloudflare, installable as an app on phones and computers as a PWA.
 - Automated the monthly reports in R (overall management, quality and individual per-clerk reports, in HTML and PDF) from a SQLite database.
 - Built an interactive dashboard with filters by period, deed type and clerk (Quarto Dashboard, JavaScript, Echarts, Reactable).
@@ -162,17 +164,3 @@ filters:
 [Awards]{.h5}
 
 - **Academic Honors (Láurea Acadêmica)** | UFPB | 2026
-
-## Projects
-
-[[IndicadoresB3]{.h5}](../../projects/projects_list/IndB3/index.qmd) [2025]{.cv-date}
-
-Dashboard of financial indicators for companies listed on B3, the Brazilian stock exchange, covering valuation multiples, profitability and leverage.
-
-[[Benford's Law]{.h5}](../../projects/projects_list/Benford/index.qmd) [2025]{.cv-date}
-
-Financial fraud analysis dashboard based on Benford's Law, applied to the audit of accounting and tax data.
-
-[[Investiramente]{.h5}](https://www.instagram.com/investiramente/){.external target="_blank"} [2024 - 2025]{.cv-date}
-
-Independent portal offering reliable, high-quality information on economics and finance in a simple and accessible way for all audiences.

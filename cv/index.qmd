@@ -22,7 +22,7 @@ filters:
 
 ::: {.content-visible when-format="html"}
 ::: {.cv-baixar}
-[`<i class="bi bi-download" aria-hidden="true"></i>`{=html} Baixar em PDF](curriculo-lucas-da-silva.pdf){.btn .btn-primary download="curriculo-lucas-da-silva.pdf"}
+[`<i class="bi bi-download" aria-hidden="true"></i>`{=html}Baixar em PDF](curriculo-lucas-da-silva.pdf){.btn .btn-primary download="curriculo-lucas-da-silva.pdf"}
 
 [PT-BR]{.cv-baixar-idioma}
 :::
@@ -38,11 +38,12 @@ filters:
 
 [Analista de Dados]{.h5} [FEV 2026 -- ATUALMENTE]{.cv-date}
 
+- Estruturação dos controles do cartório: padronização e saneamento de planilhas sem padrão, com dados incorretos, duplicados e nulos, e documentação dos processos e dos dados.
+- Criação do controle de envio de escrituras aos cartórios de registro, antes inexistente, com data e tipo de envio, exigências e data de devolução ou registro, permitindo saber quantas escrituras foram registradas ou seguem pendentes em cada mês.
 - Desenvolvimento de uma plataforma web interna de relatórios e dashboard em Quarto, com acesso restrito por e-mail na Cloudflare e instalável como aplicativo no celular e no computador via PWA.
 - Automação em R dos relatórios mensais (gerencial geral, de qualidade e individuais por escrevente, em HTML e PDF) a partir de um banco de dados SQLite.
 - Criação de dashboard interativo, com filtros por período, tipo de escritura e escrevente (Quarto Dashboard, JavaScript, Echarts, Reactable).
 - Definição e documentação de indicadores de arrecadação, volume, ticket médio, comparativos mensais e anuais e participação de mercado, integrando fontes externas como ITBI, SARE e CRECI.
-- Adaptação dos relatórios para mobile e otimização do tamanho e do carregamento das páginas.
 
 ::: {.d-inline-flex style="align-items:baseline"}
 ::: p-2
@@ -160,17 +161,3 @@ filters:
 [Premiações]{.h5}
 
 - **Láurea Acadêmica** | UFPB | 2026
-
-## Projetos
-
-[[IndicadoresB3]{.h5}](../projects/projects_list/IndB3/index.qmd) [2025]{.cv-date}
-
-Dashboard de indicadores financeiros das empresas listadas na B3, com análise de múltiplos, rentabilidade e endividamento.
-
-[[Lei de Benford]{.h5}](../projects/projects_list/Benford/index.qmd) [2025]{.cv-date}
-
-Dashboard de análise de fraudes financeiras baseado na Lei de Benford, aplicado à auditoria de dados contábeis e fiscais.
-
-[[Investiramente]{.h5}](https://www.instagram.com/investiramente/){.external target="_blank"} [2024 - 2025]{.cv-date}
-
-Portal independente de informações confiáveis e de qualidade sobre economia e finanças de maneira simplificada e acessível para todos os públicos.

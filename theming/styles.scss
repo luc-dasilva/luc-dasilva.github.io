@@ -385,11 +385,26 @@ div.card-text.listing-description {
     font-size: 0.75em;
   }
 
+  // como o item ativo da navbar: azul-escuro, sem borda; no hover não muda de cor,
+  // só sublinha o texto
   .btn {
     font-weight: 700;
     text-transform: uppercase;
     transition: none;
     text-decoration: none;
+    background-color: $tui-blue-dark;
+    border-color: transparent;
+    color: $tui-fg;
+
+    &:hover, &:focus-visible, &:active {
+      background-color: $tui-blue-dark;
+      border-color: transparent;
+      color: $tui-fg;
+      text-decoration: underline;
+    }
+
+    // espaço entre ícone e texto como margem: assim o sublinhado fica só no texto
+    i { margin-right: 0.6em; }
   }
 }
 
