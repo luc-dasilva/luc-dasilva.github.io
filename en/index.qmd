@@ -1,7 +1,7 @@
 ---
 title: Lucas da Silva
 subtitle: Data Analyst/Scientist
-image: img/profile-blue-2.png
+image: ../img/profile-blue-2.png
 page-layout: full
 title-block-banner: false
 about:
